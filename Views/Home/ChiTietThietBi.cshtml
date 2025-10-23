@@ -1,0 +1,487 @@
+﻿@model WEB_QUANLYTHIETBI.Models.TbThietbi
+
+@{
+    ViewData["Title"] = "Chi Tiết Thiết Bị";
+    var danhMuc = ViewBag.DanhMuc as List<WEB_QUANLYTHIETBI.Models.TbNhom>;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 280px;
+            background-color: #2c3e50;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+
+        .sidebar h3 {
+            color: white;
+            padding: 20px;
+            background-color: #1a252f;
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar ul li {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar ul li:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 16px 20px;
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            position: relative;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #34495e;
+            padding-left: 30px;
+            color: #3498db;
+        }
+
+        .content {
+            flex: 1;
+            padding: 30px;
+            background-color: #f0f2f5;
+        }
+
+        .breadcrumb {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .breadcrumb a {
+            color: #3498db;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #7f8c8d;
+            margin: 0 8px;
+        }
+
+        .detail-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.07);
+            overflow: hidden;
+            display: flex;
+            gap: 0;
+        }
+
+        .image-section {
+            width: 45%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .product-image-large {
+            max-width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .info-section {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .product-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .price-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .price-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .price-value {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .info-table {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            width: 35%;
+            font-weight: 600;
+            color: #34495e;
+            font-size: 16px;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .description-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .description-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .description-content {
+            color: #7f8c8d;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-back {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-back:hover {
+            background-color: #7f8c8d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-buy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        .error-message {
+            background-color: #e74c3c;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .stock-status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .in-stock {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .out-of-stock {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        @@media (max-width: 992px) {
+            .detail-container {
+                flex-direction: column;
+            }
+
+            .image-section {
+                width: 100%;
+                padding: 30px;
+            }
+
+            .info-section {
+                padding: 30px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .price-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>HỆ THỐNG QUẢN LÝ THIẾT BỊ MÁY TÍNH</h1>
+    </div>
+
+    <div class="main-container">
+        <div class="sidebar">
+            <h3>NHÓM THIẾT BỊ</h3>
+            <ul>
+                @if (danhMuc != null && danhMuc.Any())
+                {
+                    foreach (var nhom in danhMuc)
+                    {
+                        <li>
+                            <a asp-controller="Home"
+                               asp-action="DanhSachThietBi"
+                               asp-route-manhom="@nhom.Manhom">
+                                @nhom.Tennhom
+                            </a>
+                        </li>
+                    }
+                }
+            </ul>
+        </div>
+
+        <div class="content">
+            @if (!string.IsNullOrEmpty(ViewBag.ErrorMessage))
+            {
+                <div class="error-message">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            @if (Model != null)
+            {
+                <div class="breadcrumb">
+                    <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                    <span>/</span>
+                    <a asp-controller="Home" asp-action="DanhSachThietBi" asp-route-manhom="@Model.Manhom">
+                        @(danhMuc?.FirstOrDefault(x => x.Manhom == Model.Manhom)?.Tennhom ?? "Danh sách")
+                    </a>
+                    <span>/</span>
+                    <span style="color: #2c3e50; font-weight: 600;">@Model.Tenthietbi</span>
+                </div>
+
+                <div class="detail-container">
+                    <div class="image-section">
+                        @if (!string.IsNullOrEmpty(Model.Hinhanh))
+                        {
+                            <img src="~/images/@Model.Hinhanh"
+                                 alt="@Model.Tenthietbi"
+                                 class="product-image-large"
+                                 onerror="this.src='https://via.placeholder.com/500x500?text=No+Image'" />
+                        }
+                        else
+                        {
+                            <img src="https://via.placeholder.com/500x500?text=No+Image"
+                                 alt="No Image"
+                                 class="product-image-large" />
+                        }
+                    </div>
+
+                    <div class="info-section">
+                        <h1 class="product-title">@Model.Tenthietbi</h1>
+
+                        <div class="price-section">
+                            <div class="price-label">Giá bán</div>
+                            <div class="price-value">@String.Format("{0:N0}", Model.Dongia ?? 0) VNĐ</div>
+                        </div>
+
+                        <div class="info-table">
+                            <div class="info-row">
+                                <div class="info-label">Mã thiết bị:</div>
+                                <div class="info-value">TB-@Model.Mathietbi.ToString("D4")</div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-label">Đơn vị tính:</div>
+                                <div class="info-value">@(Model.Donvitinh ?? "Cái")</div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-label">Số lượng:</div>
+                                <div class="info-value">
+                                    @(Model.Soluong ?? 0) 
+                                    @if ((Model.Soluong ?? 0) > 0)
+                                    {
+                                        <span class="stock-status in-stock">Còn hàng</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="stock-status out-of-stock">Hết hàng</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-label">Danh mục:</div>
+                                <div class="info-value">
+                                    @(danhMuc?.FirstOrDefault(x => x.Manhom == Model.Manhom)?.Tennhom ?? "N/A")
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <div class="info-label">Thành tiền:</div>
+                                <div class="info-value" style="color: #e74c3c; font-weight: 600; font-size: 18px;">
+                                    @String.Format("{0:N0}", (Model.Dongia ?? 0) * (Model.Soluong ?? 0)) VNĐ
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.Mota))
+                        {
+                            <div class="description-section">
+                                <h3 class="description-title">Mô tả sản phẩm</h3>
+                                <div class="description-content">
+                                    @Model.Mota
+                                </div>
+                            </div>
+                        }
+
+                        <div class="action-buttons">
+                            <a asp-controller="Home" 
+                               asp-action="DanhSachThietBi" 
+                               asp-route-manhom="@Model.Manhom"
+                               class="btn btn-back">
+                                Quay lại
+                            </a>
+                            <button class="btn btn-buy" onclick="alert('Chức năng mua hàng đang được phát triển!')">
+                                Thêm vào giỏ hàng
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="error-message">
+                    Không tìm thấy thông tin thiết bị!
+                </div>
+                <div style="margin-top: 20px;">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-back">
+                        Về trang chủ
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>COPYRIGHT 2024 - HỆ THỐNG QUẢN LÝ THIẾT BỊ MÁY TÍNH</p>
+    </div>
+</body>
+</html>

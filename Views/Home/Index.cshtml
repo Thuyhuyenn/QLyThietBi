@@ -1,0 +1,181 @@
+﻿@model List<WEB_QUANLYTHIETBI.Models.TbNhom>
+
+@{
+    ViewData["Title"] = "Trang chủ - Quản lý thiết bị";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            display: flex;
+            padding-bottom: 60px;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            padding: 30px 20px;
+            margin: 0;
+            font-size: 18px;
+            background-color: #1a252f;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #34495e;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .menu-item:hover {
+            background-color: #34495e;
+        }
+
+        .menu-item a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px;
+        }
+
+        .content h1 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .device-card {
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .device-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+            background-color: #3498db;
+            color: white;
+        }
+
+        .device-card h3 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .device-card:hover h3 {
+            color: white;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            z-index: 1000;
+        }
+
+        .error-message {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>NHÓM THIẾT BỊ</h2>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var nhom in Model)
+                {
+                    <div class="menu-item">
+                        <a href="@Url.Action("DanhSachThietBi", "Home", new { manhom = nhom.Manhom })">
+                            @nhom.Tennhom
+                        </a>
+                    </div>
+                }
+            }
+        </div>
+
+        <div class="content">
+            <h1>HỆ THỐNG QUẢN LÝ THIẾT BỊ MÁY TÍNH CŨ</h1>
+
+            @if (ViewBag.ErrorMessage != null)
+            {
+                <div class="error-message">
+                    @ViewBag.ErrorMessage
+                </div>
+            }
+
+            <div class="device-grid">
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var nhom in Model)
+                    {
+                        <div class="device-card" onclick="location.href='@Url.Action("DanhSachThietBi", "Home", new { manhom = nhom.Manhom })'">
+                            <h3>@nhom.Tennhom</h3>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p>Không có dữ liệu nhóm thiết bị</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        COPYRIGHT &copy; 2024 - Hệ thống quản lý thiết bị máy tính
+    </div>
+</body>
+</html>
